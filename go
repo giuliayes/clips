@@ -1,0 +1,6 @@
+(clear)
+(load "headers.clp")
+(load "maneuverValidityASK.clp")
+(load "DRIVER-AGENT.clp")
+(load "MAIN-rules.clp")
+(AGENT::run-scenario s1)

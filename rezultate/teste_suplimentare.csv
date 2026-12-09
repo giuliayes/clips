@@ -1,0 +1,10 @@
+Test,Așteptat,Obținut,Recomandare
+Sens opus 201 m,allowed,allowed,
+Sens opus 200 m,prohibited,prohibited,reduce-speed
+Vehicul în față 101 m,allowed,allowed,
+Vehicul în față 100 m,prohibited,prohibited,
+Distanță invalidă,unknown,unknown,
+Vreme necunoscută,unknown,unknown,
+Lipsește vremea,unknown,unknown,
+Lipsește propunerea,unknown,unknown,
+Ceață densă cu lumini corecte și sens opus,allowed,allowed,reduce-speed

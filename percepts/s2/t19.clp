@@ -1,0 +1,8 @@
+(ag_percept (percept_pobj spatiu) (percept_pname period) (percept_pval night))
+(ag_percept (percept_pobj drum) (percept_pname road-light) (percept_pval unlit))
+(ag_percept (percept_pobj spatiu) (percept_pname weather) (percept_pval clear))
+(ag_percept (percept_pobj ego) (percept_pname nearest-oncoming-m) (percept_pval -1))
+(ag_percept (percept_pobj ego) (percept_pname nearest-preceding-m) (percept_pval 70))
+(ag_percept (percept_pobj ego) (percept_pname proposed-beam) (percept_pval low))
+(ag_percept (percept_pobj ego) (percept_pname proposed-front-fog) (percept_pval off))
+(ag_percept (percept_pobj ego) (percept_pname proposed-rear-fog) (percept_pval off))

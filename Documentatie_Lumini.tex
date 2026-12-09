@@ -1,0 +1,644 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{DejaVu Serif}
+  \setsansfont[]{DejaVu Sans}
+  \setmonofont[]{DejaVu Sans Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=25mm,right=25mm]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{\begin{quote}\small}{\end{quote}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+\usepackage[bidi=basic]{babel}
+\else
+\usepackage[bidi=default]{babel}
+\fi
+\babelprovide[main,import]{romanian}
+\ifPDFTeX
+\else
+\babelfont{rm}[]{DejaVu Serif}
+\fi
+% get rid of language-specific shorthands (see #6817):
+\let\LanguageShortHands\languageshorthands
+\def\languageshorthands#1{}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Validarea luminilor unui autoturism în mers},
+  pdfauthor={Giulia Semeniuc și Larisa Ionica},
+  pdflang={ro},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\definecolor{Titlu}{HTML}{18374D}
+\definecolor{Accent}{HTML}{1E6973}
+\definecolor{TextSecundar}{HTML}{465766}
+\hypersetup{linkcolor=Accent,urlcolor=Accent,citecolor=Accent,pageanchor=false}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.4ex \@plus -0.8ex \@minus -0.2ex}{1.2ex \@plus 0.2ex}%
+  {\sffamily\Large\bfseries\color{Titlu}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.6ex \@plus -0.5ex \@minus -0.2ex}{0.8ex \@plus 0.2ex}%
+  {\sffamily\normalsize\bfseries\color{Titlu}}}
+\renewcommand\@oddfoot{\hfil{\sffamily\small\color{TextSecundar}\thepage}\hfil}
+\renewcommand\@evenfoot{\@oddfoot}
+\makeatother
+
+\setlength{\parskip}{0.5em plus 0.1em}
+\renewcommand{\arraystretch}{1.16}
+\raggedbottom
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\noindent
+{\sffamily\large\color{TextSecundar} Sisteme Expert\par}
+\vspace*{0.20\textheight}
+{\sffamily\small\bfseries\color{Accent} DOCUMENTAȚIE DE PROIECT\par}
+\vspace{0.9em}
+{\sffamily\fontsize{33}{39}\selectfont\bfseries\color{Titlu}
+Validarea luminilor\\
+unui autoturism în mers\par}
+\vspace{1.25em}
+{\color{Accent}\noindent\rule{36mm}{1pt}\par}
+\vspace{1.65em}
+{\sffamily\large\color{TextSecundar} Implementare în CLIPS\par}
+\vfill
+{\sffamily\large\bfseries\color{Titlu} Giulia Semeniuc și Larisa Ionica\par}
+\end{titlepage}
+
+\thispagestyle{empty}
+\renewcommand*\contentsname{Cuprins}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+
+\section{Introducere}\label{introducere}
+
+Aplicația validează configurația de iluminare propusă pentru un
+autoturism aflat în mers pe un drum public din România. Agentul
+analizează faza scurtă, faza lungă, luminile de circulație diurnă (DRL)
+și luminile de ceață față și spate, considerând un autoturism echipat cu
+ambele tipuri de lumini de ceață. El folosește perioada zilei,
+iluminarea drumului, vremea și distanțele față de cele mai apropiate
+vehicule relevante. La întâlnirea nocturnă cu un vehicul din sens opus,
+agentul poate recomanda și reducerea vitezei. Modelul primește percepții
+sintetice pentru fiecare cadru. Sunt în afara domeniului ceața ușoară,
+staționarea, luminile de poziție, semnalizarea, defectele electrice,
+farurile adaptive și comanda efectivă a luminilor sau a vitezei.
+
+\section{Scenarii de test}\label{scenarii-de-test}
+
+Fișierele din \texttt{scenes/} descriu cele șase scenarii și
+inventariază toate cadrele. Agentul citește faptele din
+\texttt{percepts/s1}--\texttt{percepts/s6}. Fiecare director conține 35
+de cadre, de la \texttt{t1.clp} la \texttt{t35.clp}.
+
+\subsection{Scenariul 1 --- Apropiere din sens
+opus}\label{scenariul-1-apropiere-din-sens-opus}
+
+Pe drum neiluminat, distanța scade de la 320 m la 30 m, apoi vehiculul
+iese din zona frontală. În t13 se propune faza lungă la exact 200 m.
+Agentul respinge cadrele 13--15.
+
+\textbf{Cadru reprezentativ \texttt{s1/t13.clp}.} Perioadă
+\texttt{night}, drum \texttt{unlit}, vreme \texttt{clear}, distanțe sens
+opus/în față \texttt{200/-1} m, fază/ceață față/ceață spate
+\texttt{high/off/off}. Verdictul este \texttt{prohibited}.
+
+\subsection{Scenariul 2 --- Apropiere de vehiculul din
+față}\label{scenariul-2-apropiere-de-vehiculul-din-faux21bux103}
+
+Pe drum neiluminat, distanța scade de la 160 m la 35 m înainte de
+ieșirea vehiculului din culoar. În t13 se propune faza lungă la exact
+100 m. Agentul respinge cadrele 13--15.
+
+\textbf{Cadru reprezentativ \texttt{s2/t13.clp}.} Perioadă
+\texttt{night}, drum \texttt{unlit}, vreme \texttt{clear}, distanțe sens
+opus/în față \texttt{-1/100} m, fază/ceață față/ceață spate
+\texttt{high/off/off}. Verdictul este \texttt{prohibited}.
+
+\subsection{Scenariul 3 --- Vehicule în ambele
+sensuri}\label{scenariul-3-vehicule-uxeen-ambele-sensuri}
+
+Vehiculul din sens opus trece, iar cel din față rămâne. În t24 s-a
+propus din nou faza lungă, cu vehiculul din față la 50 m. De la t29
+drumul este iluminat. Agentul respinge cadrele 9 și 24--26.
+
+\textbf{Cadru reprezentativ \texttt{s3/t24.clp}.} Perioadă
+\texttt{night}, drum \texttt{unlit}, vreme \texttt{clear}, distanțe sens
+opus/în față \texttt{-1/50} m, fază/ceață față/ceață spate
+\texttt{high/off/off}. Verdictul este \texttt{prohibited}.
+
+\subsection{Scenariul 4 --- Ceață
+densă}\label{scenariul-4-ceaux21bux103-densux103}
+
+Ceața apare la t9 și se risipește după t25. În t12 sunt propuse faza
+scurtă și ceața față, iar ceața spate este oprită. La ieșire, luminile
+de ceață rămân aprinse încă două cadre. Agentul respinge cadrele 9--12
+și 26--27.
+
+\textbf{Cadru reprezentativ \texttt{s4/t12.clp}.} Perioadă
+\texttt{night}, drum \texttt{unlit}, vreme \texttt{dense-fog}, distanțe
+sens opus/în față \texttt{-1/-1} m, fază/ceață față/ceață spate
+\texttt{low/on/off}. Verdictul este \texttt{prohibited}.
+
+\subsection{Scenariul 5 --- DRL și ploaie
+torențială}\label{scenariul-5-drl-ux219i-ploaie-torenux21bialux103}
+
+Ziua, mașina pleacă fără luminile cerute, apoi activează DRL. În t11
+începe ploaia torențială cu DRL încă propuse. În t20--21 se solicită
+eronat ceață spate. Agentul respinge cadrele 1--3, 11--12 și 20--21.
+
+\textbf{Cadru reprezentativ \texttt{s5/t11.clp}.} Perioadă \texttt{day},
+drum \texttt{lit}, vreme \texttt{heavy-rain}, distanțe sens opus/în față
+\texttt{-1/-1} m, fază/ceață față/ceață spate \texttt{drl/off/off}.
+Verdictul este \texttt{prohibited}.
+
+\subsection{Scenariul 6 --- Ninsoare, vizibilitate redusă și
+amurg}\label{scenariul-6-ninsoare-vizibilitate-redusux103-ux219i-amurg}
+
+Ninsoarea începe ziua, continuă după lăsarea nopții și este urmată de
+vizibilitate redusă. În t24, pe drum iluminat și cu vreme senină, este
+propusă faza lungă. De la t30 drumul nu mai este iluminat. Agentul
+respinge cadrele 9--10 și 24--28.
+
+\textbf{Cadru reprezentativ \texttt{s6/t24.clp}.} Perioadă
+\texttt{night}, drum \texttt{lit}, vreme \texttt{clear}, distanțe sens
+opus/în față \texttt{-1/-1} m, fază/ceață față/ceață spate
+\texttt{high/off/off}. Verdictul este \texttt{prohibited}.
+
+Valoarea \texttt{-1} indică absența unui vehicul relevant. Exemplu de
+fapt din cadrul \texttt{s1/t13.clp}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{(ag\_percept (percept\_pobj ego)}
+\NormalTok{  (percept\_pname nearest{-}oncoming{-}m) (percept\_pval 200))}
+\end{Highlighting}
+\end{Shaded}
+
+\section{Listă de senzori}\label{listux103-de-senzori}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Senzor sau sursă
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Percepție furnizată
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Reper de evaluare
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+GNSS, ceas și poziție solară & \texttt{period} & SPA raportează ±0,0003°
+pentru poziția solară {[}4{]}. \\
+Cameră frontală și senzor de lumină ambientală & \texttt{road-light} &
+Domeniu nominal 0,01--83.000 lux pentru OPT3001-Q1 {[}5{]}. \\
+Cameră și estimator de vizibilitate & \texttt{weather} & Un studiu cu
+camere fixe raportează 30\% eroare medie pentru vizibilitate {[}7{]}. \\
+Cameră frontală și radar & \texttt{nearest-oncoming-m},
+\texttt{nearest-preceding-m} & CenterFusion reduce eroarea medie de
+translație cu 9,4\% față de baza folosită de autori {[}9{]}. \\
+Controlerul luminilor & Cele trei proprietăți \texttt{proposed-*} &
+Comanda se verifică prin jurnalul controlerului și confirmarea ieșirilor
+{[}10{]}. \\
+\end{longtable}
+
+\subsection{Obținerea și evaluarea
+percepțiilor}\label{obux21binerea-ux219i-evaluarea-percepux21biilor}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Zi/noapte.} Un modul primește data, ora și poziția GNSS și
+  estimează elevația solară. Algoritmul SPA raportează o incertitudine
+  de ±0,0003° pentru poziția solară calculată {[}4{]}. Pragul de
+  tranziție și abaterea din cauza reliefului se calibrează separat.
+\item
+  \textbf{Iluminarea drumului.} O cameră calibrată estimează iluminarea
+  în regiunea carosabilului, cu un senzor de lumină ambientală ca
+  referință. OPT3001-Q1 măsoară între 0,01 și 83.000 lux conform fișei
+  {[}5{]}. Iluminarea măsurată în habitaclu depinde de montaj și trebuie
+  validată față de măsurători la carosabil.
+\item
+  \textbf{Vreme și vizibilitate.} Se poate combina un clasificator de
+  condiții meteo cu estimarea vizibilității din contrastul reperelor
+  aflate la distanță cunoscută. Hautière și colaboratorii descriu
+  estimarea vizibilității și detecția ceții și a ploii cu o cameră
+  {[}6{]}. Într-un studiu cu camere rutiere fixe, Babari și
+  colaboratorii raportează o eroare medie de 30\% pentru estimarea
+  vizibilității atmosferice pe imagini diurne {[}7{]}. ACDC oferă scene
+  de ceață, ploaie, ninsoare și noapte. Experții de segmentare
+  DeepLabv3+ raportează mIoU de 68,7\% pe ceață, 73,5\% pe ploaie și
+  70,5\% pe ninsoare {[}8, tabelul 7{]}. Aceste valori măsoară
+  segmentarea în condiția cunoscută. Pentru clasificarea propusă trebuie
+  evaluate separat intensitatea fenomenului și matricea de confuzie a
+  claselor.
+\item
+  \textbf{Distanța și rolul vehiculelor.} Se pot fuziona camera frontală
+  și radarul, apoi asocia traiectoriile cu benzile și sensul. Se ia
+  minimul distanțelor longitudinale din fiecare categorie. CenterFusion
+  estimează poziția, rotația și viteza {[}9{]}. În ablația pe nuScenes,
+  autorii raportează o reducere de 9,4\% a erorii medii de translație
+  față de valoarea de bază de 0,716 m. Pragurile la 100 m și 200 m
+  trebuie validate separat pentru senzorii și distanțele folosite.
+\item
+  \textbf{Setarea propusă a luminilor.} Cele trei proprietăți se pot
+  citi direct din comanda software a selectorului de lumini. Într-un
+  simulator, CARLA oferă stări \texttt{LowBeam}, \texttt{HighBeam} și o
+  singură stare \texttt{Fog} {[}10{]}. Pentru DRL și separarea
+  față/spate trebuie păstrate trei câmpuri de comandă în modelul
+  propriu, cu jurnal de confirmare a ieșirilor. Pentru vehiculul real,
+  logul de comandă și confirmarea controlerului permit măsurarea
+  întârzierii și identificarea neconcordanțelor.
+\end{itemize}
+
+\section{Detalii tehnice}\label{detalii-tehnice}
+
+La fiecare tact, programul încarcă un cadru sintetic și verifică setarea
+propusă pentru acel moment. Succesul unei inferențe se evaluează față de
+verdictul asociat cadrului. Indicii cadrelor indică ordinea, fără o
+durată fizică fixată între tacte.
+
+\subsection{Reguli modelate}\label{reguli-modelate}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Context
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Configurație admisă
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Bază
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Zi cu vizibilitate normală & DRL sau fază scurtă, ceață oprită &
+{[}1{]}, art. 44 alin. (2) \\
+Ceață densă & Fază scurtă, ceață față și spate pornite & {[}2{]}, art.
+114 alin. (1) lit. c \\
+Ploaie torențială, ninsoare abundentă ori altă reducere a vizibilității
+fără ceață & Fază scurtă, ceață oprită & {[}2{]}, art. 114 alin. (1)
+lit. e și {[}1{]}, art. 108 alin. (1) lit. b pct. 8 \\
+Noapte, vizibilitate normală, trafic din sens opus la cel mult 200 m &
+Fază scurtă. Agentul cere și reducerea vitezei. & {[}2{]}, art. 114
+alin. (2) \\
+Noapte, vizibilitate normală, vehicul în față la cel mult 100 m & Fază
+scurtă & {[}2{]}, art. 114 alin. (2) \\
+Noapte, vizibilitate normală, în afara pragurilor de trafic & Fază
+scurtă pe drum iluminat. Pe drum neiluminat se acceptă faza scurtă sau
+lungă. & {[}2{]}, art. 114 alin. (1) lit. b și politica proiectului \\
+\end{longtable}
+
+Conform art. 114 alin. (2), trecerea la luminile de întâlnire trebuie să
+aibă loc până la atingerea distanțelor de 200 m și 100 m. Agentul
+verifică punctual că faza scurtă este deja activă la prag și sub el.
+Trecerea anticipată este acceptată. Încadrarea drumului în iluminat sau
+neiluminat și acceptarea fazei scurte pe drum neiluminat sunt alegeri de
+modelare. În ceață densă, proiectul modelează împreună luminile față și
+spate ale mașinii alese. Regula de reducere a vitezei este independentă
+de condițiile meteo. Verdictul privește luminile, iar recomandarea nu
+verifică decelerarea.
+
+\subsection{Implementare și
+ieșiri}\label{implementare-ux219i-ieux219iri}
+
+Întrebarea activată în \texttt{maneuverValidityASK.clp} este:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{(deffacts AGENT::maneuvers{-}to{-}validate}
+\NormalTok{  (ASK driving{-}lights{-}maneuver))}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{headers.clp} declară formatul percepțiilor, credințele momentane
+și șabloanele contextului, propunerii și configurațiilor de lumini.
+\texttt{DRIVER-AGENT.clp} convertește faptele în \texttt{ag\_bel} și
+formează \texttt{lighting-context} și \texttt{lighting-proposal} numai
+dacă datele necesare au valori admise. Regulile de domeniu adaugă câte
+un \texttt{lighting-profile} pentru fiecare configurație acceptată. Cele
+trei reguli de validare verifică în LHS potrivirea completă,
+nepotrivirea cu toate configurațiile sau lipsa propunerii ori a
+configurațiilor. Salience asigură conversia percepțiilor înainte de
+formarea profilelor, iar validarea are loc după generarea profilelor.
+Deciziile sunt consecințe declarative ale potrivirii din LHS.
+
+\texttt{go} încarcă direct fișierele CLIPS și pornește scenariul s1.
+\texttt{MAIN-rules.clp} reinițializează memoria pentru fiecare cadru,
+încarcă faptele prin modulul \texttt{PERCEPT-MANAGER}, rulează
+\texttt{AGENT} și afișează rezultatele. Reinițializarea este adecvată
+pentru decizii fără memorie de la un cadru la altul.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{allowed} înseamnă că propunerea coincide complet cu o
+  configurație admisă în politica proiectului.
+\item
+  \texttt{prohibited} înseamnă că datele permit evaluarea, iar
+  propunerea nu coincide cu nicio configurație admisă.
+\item
+  \texttt{unknown} marchează o propunere sau un context incomplet ori o
+  valoare în afara modelului.
+\item
+  \texttt{profile} afișează faza, setările de ceață față și spate și
+  motivul. În s4/t12, \texttt{low/on/on/dense-fog} arată că trebuie
+  aprinsă și lampa spate.
+\item
+  \texttt{advisory\ reduce-speed} apare în s1/t13 și în cadrele
+  următoare până la ieșirea vehiculului din sens opus.
+  \texttt{Decision\ time:} afișează diferența dintre cele două apeluri
+  \texttt{(time)}, în secunde.
+\end{itemize}
+
+Laboratoarele 9--10 {[}3{]} și proiectul public de depășire {[}11{]} au
+servit ca repere pentru reprezentarea percepțiilor, credințele momentane
+și formatul ASK. Regulile de iluminare, cadrele și testele au fost
+scrise pentru această temă. Codul este testat în motorul CLIPS prin
+clipspy. Compatibilitatea cu distribuția Tictac 6.12 și timpii obținuți
+cu simulatorul oficial trebuie validați după obținerea arhivei protejate
+de autentificarea Moodle.
+
+\section{Sintaxa percepțiilor}\label{sintaxa-percepux21biilor}
+
+Fiecare fapt reprezintă un triplet \texttt{percept\_pobj} (obiect),
+\texttt{percept\_pname} (proprietate), \texttt{percept\_pval} (valoare).
+Obiectele constante sunt \texttt{ego} (autoturismul evaluat),
+\texttt{drum} (sectorul parcurs) și \texttt{spatiu} (mediul local).
+Relațiile cu celelalte vehicule sunt agregate ca distanțe la cel mai
+apropiat vehicul relevant în fiecare categorie. Un cadru complet are
+câte o valoare pentru fiecare proprietate.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Obiect și proprietate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Valori și semnificație
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{spatiu} / \texttt{period} & \texttt{day} (zi), \texttt{night}
+(noapte) \\
+\texttt{drum} / \texttt{road-light} & \texttt{lit} (iluminat suficient),
+\texttt{unlit} (iluminat insuficient) \\
+\texttt{spatiu} / \texttt{weather} & \texttt{clear} (vizibilitate
+normală), \texttt{dense-fog} (ceață densă), \texttt{heavy-rain} (ploaie
+torențială), \texttt{heavy-snow} (ninsoare abundentă),
+\texttt{reduced-visibility} (altă reducere a vizibilității fără ceață,
+de exemplu stropi pulverizați) \\
+\texttt{ego} / \texttt{nearest-oncoming-m} & Număr de metri ≥ 0 la cel
+mai apropiat vehicul detectat care vine din sens opus, sau \texttt{-1}
+dacă nu există un vehicul relevant în observația curentă \\
+\texttt{ego} / \texttt{nearest-preceding-m} & Număr de metri ≥ 0 la cel
+mai apropiat vehicul din față, pe același sens și în culoarul urmărit,
+sau \texttt{-1} dacă nu există \\
+\texttt{ego} / \texttt{proposed-beam} & \texttt{off}, \texttt{drl}
+(lumini de zi), \texttt{low} (fază scurtă), \texttt{high} (fază lungă).
+Valoarea descrie modul logic solicitat. \\
+\texttt{ego} / \texttt{proposed-front-fog} & \texttt{on}, \texttt{off}
+pentru proiectoarele de ceață față \\
+\texttt{ego} / \texttt{proposed-rear-fog} & \texttt{on}, \texttt{off}
+pentru lampa de ceață spate \\
+\end{longtable}
+
+\section{Măsurarea performanței}\label{mux103surarea-performanux21bei}
+
+Oracolul \texttt{expected.csv} enumeră verdictul așteptat pentru fiecare
+cadru. Au trecut \textbf{210 cadre în cinci parcurgeri}, în total
+\textbf{1.050 de execuții măsurate}. Pentru a extinde scenariile au fost
+testate separat \textbf{nouă cazuri}: pragurile de 201/200 m și 101/100
+m, o distanță invalidă, vreme necunoscută, absența vremii, absența
+propunerii și ceață densă cu vehicul din sens opus și configurație
+corectă. Ultimul caz validează simultan luminile și recomandarea de
+reducere a vitezei.
+
+Măsurătorile provin de la CLIPS prin clipspy 1.0.6, pe Linux x86-64, AMD
+EPYC 7763, Python 3.12.16. Cu \texttt{?*ag-measure-time*} activat,
+cronometrul pornește la începutul execuției regulilor agentului și se
+oprește după inferență. Încărcarea cadrelor, resetarea mediului și
+scrierea pe disc se fac în afara intervalului. Pentru fiecare scenariu
+și cadru, registrul Excel conține cinci valori brute în secunde, media,
+deviația standard a populației și varianța. CSV-ul exprimă timpii în
+microsecunde și varianța în microsecunde pătrate.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Scenariu
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Cadre respinse / 35
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Medie (µs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Mediană (µs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Dev. standard (µs)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Maxim (µs)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+s1 & 3 & 13,23 & 10,97 & 9,93 & 95,13 \\
+s2 & 3 & 15,49 & 10,97 & 32,54 & 427,01 \\
+s3 & 4 & 15,44 & 11,92 & 12,49 & 90,12 \\
+s4 & 6 & 13,86 & 10,97 & 18,48 & 161,17 \\
+s5 & 7 & 11,35 & 10,01 & 4,78 & 47,92 \\
+s6 & 7 & 11,79 & 10,01 & 9,77 & 112,06 \\
+\end{longtable}
+
+Tabelul agregă 175 de valori per scenariu. Cadrele cu timpi izolați mari
+influențează media și deviația standard, așa cum se vede la s2. Mediana
+oferă o măsură a rulării tipice în acest mediu. Testul acoperă inferența
+pe intrări sintetice. Un test de sistem ar include latența și erorile
+senzorilor, în special în jurul pragurilor. Dezvoltările posibile includ
+o marjă de comutare anticipată justificată de incertitudinea măsurării,
+histerezis pentru a preveni comutări repetate, starea de defect a
+lămpilor și validarea pe secvențe video cu traiectorii adnotate.
+
+\section{Contribuții personale}\label{contribuux21bii-personale}
+
+Împărțirea propusă pentru echipă, de confirmat înainte de predare.
+Giulia Semeniuc preia scenariile s1--s3, analiza luminilor de drum și de
+întâlnire, testele de prag și explicarea regulilor de trafic nocturn.
+Larisa Ionica preia s4--s6, regulile meteo și DRL, documentarea
+metodelor de percepție și centralizarea măsurătorilor. Ambii membri
+verifică integrarea și pregătesc demonstrația.
+
+\clearpage
+\section{Referințe}\label{referinux21be}
+
+{[}1{]} OUG nr. 195/2002 privind circulația pe drumurile publice, art.
+44 și 108.
+\href{https://legislatie.info/acte/74028/ordonanta-de-urgenta-195-2002-privind-circulatia-pe-drumurile-publice}{Text
+consolidat}.
+
+{[}2{]} HG nr. 1391/2006, regulament de aplicare, art. 114.
+\href{https://politiaromana.ro/files/pages_files/HG_1391_din_2006.pdf}{Poliția
+Română}.
+
+{[}3{]} Radu Răzvan Slăvescu, \emph{Sisteme Expert Bazate pe Reguli},
+draft 2024, laboratoarele 9--10, Universitatea Tehnică din Cluj-Napoca.
+\href{https://moodle.cs.utcluj.ro/mod/resource/view.php?id=71323}{Suportul
+din Moodle}.
+
+{[}4{]} I. Reda și A. Andreas, \emph{Solar Position Algorithm for Solar
+Radiation Applications}, Solar Energy, 2004.
+\href{https://doi.org/10.1016/j.solener.2003.12.003}{DOI}.
+
+{[}5{]} Texas Instruments, \emph{OPT3001-Q1 Ambient Light Sensor}, rev.
+C. \href{https://www.ti.com/lit/ds/symlink/opt3001-q1.pdf}{Fișă
+tehnică}.
+
+{[}6{]} N. Hautière et al., \emph{Vers un Système de Détection et
+Caractérisation par Caméra de Conditions Météo Critiques pour la
+Sécurité Routière}, 2011.
+\href{https://doi.org/10.3166/TS.28.575-603}{DOI}.
+
+{[}7{]} R. Babari et al., \emph{Visibility monitoring using conventional
+roadside cameras}, Transportation Research Part C, 2012.
+\href{https://doi.org/10.1016/j.trc.2011.04.007}{DOI}.
+
+{[}8{]} C. Sakaridis, D. Dai și L. Van Gool, \emph{ACDC: The Adverse
+Conditions Dataset With Correspondences for Semantic Driving Scene
+Understanding}, ICCV, 2021.
+\href{https://openaccess.thecvf.com/content/ICCV2021/papers/Sakaridis_ACDC_The_Adverse_Conditions_Dataset_With_Correspondences_for_Semantic_Driving_ICCV_2021_paper.pdf}{Articol}.
+
+{[}9{]} R. Nabati și H. Qi, \emph{CenterFusion: Center-Based Radar and
+Camera Fusion for 3D Object Detection}, WACV, 2021.
+\href{https://openaccess.thecvf.com/content/WACV2021/papers/Nabati_CenterFusion_Center-Based_Radar_and_Camera_Fusion_for_3D_Object_Detection_WACV_2021_paper.pdf}{Articol}.
+
+{[}10{]} CARLA Simulator, \emph{Python API Reference}.
+\href{https://carla.readthedocs.io/en/latest/python_api/}{Documentație}.
+
+{[}11{]} \emph{SE-OvertakingExpertSystem}, referința furnizată pentru
+proiect.
+\href{https://github.com/BiancaMitroi/SE-OvertakingExpertSystem/tree/ccc547f0efe0ed1910c0077e4381b32e3beb879b/Overtaking-Expert-System}{Depozit
+public}.
+
+\end{document}
